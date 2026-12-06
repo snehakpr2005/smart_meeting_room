@@ -37,7 +37,9 @@ const seedResources = [
 
 const seedDatabase = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGO_URI, {
+            dbName: process.env.MONGO_DB_NAME || "smart_meeting_room"
+        });
         console.log("Connected to MongoDB");
 
         // Seed users
